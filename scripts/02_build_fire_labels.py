@@ -1,10 +1,10 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import pandas as pd
 import numpy as np
 import os
 
 # 1. Setup paths
-base_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\Dataset"
-input_file = os.path.join(base_path, "fire_full_clean.csv") 
+input_file = INTERIM_DIR / "fire_full_clean.csv"
 
 print("🔥 Transforming Hotspots into Model Labels...")
 
@@ -29,7 +29,7 @@ output_cols = ['LAT_SNAP', 'LON_SNAP', 'YEAR', 'DOY', 'FIRE_LABEL', 'frp']
 final_labels = df[output_cols].drop_duplicates()
 
 # 7. Save
-output_path = os.path.join(base_path, "Final_Fire_Labels.csv")
+output_path = PROCESSED_DIR / "Final_Fire_Labels.csv"
 final_labels.to_csv(output_path, index=False)
 
 print("-" * 30)

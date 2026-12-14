@@ -1,8 +1,9 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import pandas as pd
 import os
 
 # 1. Define the directory path
-base_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\Dataset"
+base_path = INTERIM_DIR
 
 # 2. List the exact filenames from your folder
 files = [
@@ -35,7 +36,7 @@ master_df = master_df.drop_duplicates()
 
 # 6. Save the final masterpiece
 output_name = "Final_Master_Weather_2021_2026.csv"
-master_df.to_csv(os.path.join(base_path, output_name), index=False)
+master_df.to_csv(PROCESSED_DIR / output_name, index=False)
 
 print("-" * 30)
 print(f"SUCCESS! Master file saved as: {output_name}")

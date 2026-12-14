@@ -1,11 +1,12 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import os
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
 
 # ===== CONFIG =====
-folder_path = "relative_humidity-new"   # CHANGE THIS
-output_file = "humidity_clean.csv"      # CHANGE THIS
+folder_path = RAW_DIR / "relative_humidity"
+output_file = INTERIM_DIR / "humidity_clean.csv"
 # ==================
 
 all_data = []

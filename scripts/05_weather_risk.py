@@ -1,11 +1,11 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import pandas as pd
 import numpy as np
 import os
 
 # 1. Define the address and filenames
-base_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\Dataset"
-input_file = os.path.join(base_path, "Final_Master_Weather_2021_2026.csv")
-output_file = os.path.join(base_path, "Intelligent_Weather_Risk.csv")
+input_file = PROCESSED_DIR / "Final_Master_Weather_2021_2026.csv"
+output_file = PROCESSED_DIR / "Intelligent_Weather_Risk.csv"
 
 # 2. Load the merged data
 df = pd.read_csv(input_file)

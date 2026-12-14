@@ -1,10 +1,11 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import pandas as pd
 
 # ===== FILE PATHS =====
-sv_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\hotspots-new\fire_archive_SV-C2_711829.csv"
-j1_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\hotspots-new\fire_archive_J1V-C2_711827.csv"
+sv_path = RAW_DIR / "hotspots" / "fire_archive_SV-C2_711829.csv"
+j1_path = RAW_DIR / "hotspots" / "fire_archive_J1V-C2_711827.csv"
 
-output_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\hotspots-new\fire_full_clean.csv"
+output_path = INTERIM_DIR / "fire_full_clean.csv"
 
 # =====================
 

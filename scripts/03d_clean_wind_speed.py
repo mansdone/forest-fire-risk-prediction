@@ -1,10 +1,11 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
 # ===== PATH =====
-folder_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\wind_speed-new"
-output_file = os.path.join(folder_path, "wind_speed_merged_normalized.csv")
+folder_path = RAW_DIR / "wind_speed"
+output_file = INTERIM_DIR / "wind_speed_merged_normalized.csv"
 
 # =================
 

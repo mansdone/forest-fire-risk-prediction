@@ -1,16 +1,17 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
 # ===== PATH =====
-folder_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\soil_moisture-new"
-output_file = os.path.join(folder_path, "soil_moisture_merged_normalized.csv")
+folder_path = RAW_DIR / "wind_dir"
+output_file = INTERIM_DIR / "wind_direction_merged_normalized.csv"
 
 # =================
 
 all_data = []
 
-print("🔄 Reading all soil moisture files...")
+print("🔄 Reading all wind direction files...")
 
 for file in os.listdir(folder_path):
     if file.endswith(".csv"):
@@ -18,22 +19,7 @@ for file in os.listdir(folder_path):
         file_path = os.path.join(folder_path, file)
         print("📂 Processing:", file)
 
-        # ===== FIND HEADER END =====
-        with open(file_path, 'r') as f:
-            lines = f.readlines()
-
-        start_idx = None
-        for i, line in enumerate(lines):
-            if "-END HEADER-" in line:
-                start_idx = i + 1
-                break
-
-        if start_idx is None:
-            print("❌ Header not found in:", file)
-            continue
-
-        # ===== READ DATA =====
-        df = pd.read_csv(file_path, skiprows=start_idx)
+        df = pd.read_csv(file_path)
 
         print("Rows loaded:", len(df))
 
@@ -42,8 +28,8 @@ for file in os.listdir(folder_path):
         df = df.dropna()
 
         # Ensure column exists
-        if "GWETTOP" not in df.columns:
-            print("❌ Missing column in:", file)
+        if "WD2M" not in df.columns:
+            print("❌ Missing WD2M column in:", file)
             continue
 
         all_data.append(df)
@@ -60,7 +46,7 @@ print("📊 Total merged rows:", len(final_df))
 
 # ===== NORMALIZE =====
 scaler = MinMaxScaler()
-final_df["GWETTOP"] = scaler.fit_transform(final_df[["GWETTOP"]])
+final_df["WD2M"] = scaler.fit_transform(final_df[["WD2M"]])
 
 print("✅ Normalization done")
 

@@ -1,16 +1,14 @@
+from paths import RAW_DIR, INTERIM_DIR, PROCESSED_DIR
 import os
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
-# ===== PATH =====
-folder_path = r"C:\Users\jawwa\OneDrive\Desktop\final datasets\final datasets\wind_dir-new"
-output_file = os.path.join(folder_path, "wind_direction_merged_normalized.csv")
-
-# =================
+folder_path = RAW_DIR / "precipitation"
+output_file = INTERIM_DIR / "precipitation_merged_normalized.csv"
 
 all_data = []
 
-print("🔄 Reading all wind direction files...")
+print("🔄 Reading all precipitation files...")
 
 for file in os.listdir(folder_path):
     if file.endswith(".csv"):
@@ -26,9 +24,9 @@ for file in os.listdir(folder_path):
         df = df.replace(-999, pd.NA)
         df = df.dropna()
 
-        # Ensure column exists
-        if "WD2M" not in df.columns:
-            print("❌ Missing WD2M column in:", file)
+        # ensure column exists
+        if "PRECTOTCORR" not in df.columns:
+            print("❌ Missing column in:", file)
             continue
 
         all_data.append(df)
@@ -45,7 +43,7 @@ print("📊 Total merged rows:", len(final_df))
 
 # ===== NORMALIZE =====
 scaler = MinMaxScaler()
-final_df["WD2M"] = scaler.fit_transform(final_df[["WD2M"]])
+final_df["PRECTOTCORR"] = scaler.fit_transform(final_df[["PRECTOTCORR"]])
 
 print("✅ Normalization done")
 
